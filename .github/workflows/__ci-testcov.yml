@@ -84,7 +84,7 @@ jobs:
 
       - name: 🚧 Setup Node
         if: ${{ steps.changes.outputs.app == 'true' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -121,7 +121,7 @@ jobs:
       - name: 📜 Test report
         if: ${{ steps.changes.outputs.app == 'true' && matrix.os == 'ubuntu-24.04' }}
         # uses: phoenix-actions/test-reporting@f957cd93fc2d848d556fa0d03c57bc79127b6b5e # v15
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         with:
           token: ${{ github.token }}
           name: 📜 Test report
@@ -131,7 +131,7 @@ jobs:
 
       - name: 📜 Test Coverage Report
         if: ${{ steps.changes.outputs.app == 'true' && matrix.os == 'ubuntu-24.04' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           files: coverage/cobertura-coverage.xml
@@ -139,7 +139,7 @@ jobs:
 
       - name: 📜 Test Results Report
         if: ${{ steps.changes.outputs.app == 'true' && matrix.os == 'ubuntu-24.04' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           use_oidc: true
           files: reports/junit.xml
