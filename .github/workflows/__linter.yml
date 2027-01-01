@@ -20,6 +20,27 @@ env:
   DEBUG: ${{ secrets.ACTIONS_RUNNER_DEBUG || vars.ACTIONS_RUNNER_DEBUG || secrets.ACTIONS_STEP_DEBUG || vars.ACTIONS_STEP_DEBUG || false }}
 
 jobs:
+  actionlint:
+    name: actionlint
+    runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Uses the actively maintained kjanat/actionlint fork instead of MegaLinter's bundled rhysd/actionlint
+      - name: actionlint
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
+        with:
+          version: "1.17.1"
+          tool-repo-owner: kjanat
+          flags: -config-file .github/linters/actionlint.yml
+
   linter:
     name: Linter
     runs-on: ubuntu-24.04
